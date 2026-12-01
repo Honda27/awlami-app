@@ -1,5 +1,5 @@
 /* شبكة أولامي — Service Worker: تخزين مؤقت للصفحة الرئيسية + إشعارات */
-var CACHE = 'awlami-app-v1';
+var CACHE = 'awlami-app-v2';
 var ASSETS = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function (e) {
