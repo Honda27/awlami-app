@@ -1,0 +1,16 @@
+{
+  "name": "شبكة أولامي",
+  "short_name": "أولامي",
+  "description": "تطبيق شبكة أولامي — مواقع وخدمات الشبكة في مكان واحد، مع إشعارات المتصفح.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
