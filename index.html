@@ -1,8 +1,198 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أولامي | انتقلنا للنسخة الجديدة</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://awlami.pages.dev/awlami-app/">
-<meta http-equiv="refresh" content="0;url=https://awlami.pages.dev/awlami-app/">
-<script>location.replace("https://awlami.pages.dev/awlami-app/"+location.search+location.hash);</script>
-<style>body{margin:0;background:#0b0b0d;color:#e9e6df;font-family:Tahoma,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}a{color:#d4af37;font-weight:700}</style>
-</head><body><div><p>انتقلنا لنسخة أحدث.</p><p><a href="https://awlami.pages.dev/awlami-app/">اضغط هنا لو ما انتقلتش تلقائيًا</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>تطبيق شبكة أولامي</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#0b0b0d;--card:#141418;--line:#26262c;--gold:#d4af37;--gold2:#f0cf6a;--txt:#e9e6df;--mut:#9a968c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 14px}
+  .wrap{width:100%;max-width:520px}
+  .hero{text-align:center;margin-bottom:22px}
+  .hero img{width:84px;height:84px;border-radius:20px;margin-bottom:10px}
+  h1{font-size:22px;color:var(--gold2);margin-bottom:4px}
+  .sub{color:var(--mut);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .btn{display:block;width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1505;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);margin-top:10px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .msg{font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+  .msg.ok{color:#7bc98c}
+  .msg.err{color:#e2725b}
+  a.site{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--txt);text-decoration:none;font-size:14px}
+  a.site:last-child{border-bottom:none}
+  a.site small{color:var(--mut);font-size:12px}
+  a.site:hover small{color:var(--gold2)}
+  h3{font-size:14px;color:var(--gold2);margin-bottom:6px}
+  footer{color:var(--mut);font-size:12px;text-align:center;padding:16px 0 4px}
+  footer b{color:var(--gold)}
+  .hidden{display:none!important}
+</style>
+<script src="https://honda27.github.io/awlami-stats/stats.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="icon.svg" alt="أولامي" style="background:#0b0b0d;border-radius:20px">
+    <h1>تطبيق شبكة أولامي</h1>
+    <div class="sub">كل مواقع الشبكة في مكان واحد — ثبّته على موبايلك</div>
+  </div>
+
+  <div class="card">
+    <h3>تثبيت التطبيق</h3>
+    <div class="msg" id="installMsg">ثبّت الشبكة كتطبيق على جهازك: يشتغل من الشاشة الرئيسية ويفتح حتى من غير نت للصفحات اللي زرتها.</div>
+    <div style="height:10px"></div>
+    <button id="installBtn" class="btn hidden">تثبيت التطبيق</button>
+  </div>
+
+  <div class="card">
+    <h3>الإشعارات</h3>
+    <div class="msg">فعّل إشعارات المتصفح عشان يوصلك الجديد من الشبكة. مفيش بيانات شخصية — بنحفظ رمز جهازك بس، وتقدر توقف في أي وقت.</div>
+    <div style="height:10px"></div>
+    <button id="subBtn" class="btn">تفعيل الإشعارات</button>
+    <button id="unsubBtn" class="btn ghost hidden">إيقاف الإشعارات</button>
+    <div id="notifMsg" class="msg" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h3>مواقع الشبكة</h3>
+    <a class="site" href="https://honda27.github.io/awlami-search/"><span>البحث الموحد</span><small>دوّر في كل مواقع أولامي</small></a>
+    <a class="site" href="https://honda27.github.io/awlami-academy/"><span>أكاديمية أولامي</span><small>كورسات مصغّرة بشهادة</small></a>
+    <a class="site" href="https://honda27.github.io/awlami-id/u.html"><span>صفحتك الشخصية</span><small>رابط واحد لكل لينكاتك</small></a>
+    <a class="site" href="https://honda27.github.io/awlami-rooms/"><span>غرف النقاش</span><small>كلام مباشر مع مجتمع أولامي</small></a>
+  </div>
+
+  <footer>تطبيق على شبكة أولامي — by <b>HONDA</b></footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-messaging.js"></script>
+<script>
+(function(){
+  'use strict';
+  var VAPID_KEY = 'BDgUmtigTc-a6kfIe5Xu9mnlCsXW6OjTipmzXvqZ_zaGvouCwNivKBQWh85yqM1kPcH-WHTZi3npmTiOTWA2bag';
+  var cfg = {
+    apiKey: "AIzaSyA04ouAcwWskWTvmwjPCyLtjtvCXE_2Wf0",
+    authDomain: "olami-family.firebaseapp.com",
+    projectId: "olami-family",
+    storageBucket: "olami-family.firebasestorage.app",
+    messagingSenderId: "884028507726",
+    appId: "1:884028507726:web:f6cf0b6bb7240bb8d2651f"
+  };
+  firebase.initializeApp(cfg);
+  var auth = firebase.auth();
+  var db = firebase.firestore();
+  var messaging = null;
+  try { if (firebase.messaging.isSupported()) messaging = firebase.messaging(); } catch(e){}
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---- PWA ---- */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    $('installBtn').classList.remove('hidden');
+    $('installMsg').textContent = 'جهازك جاهز — دوس تثبيت وهتلاقي التطبيق على الشاشة الرئيسية.';
+  });
+  $('installBtn').onclick = function(){
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; $('installBtn').classList.add('hidden'); });
+  };
+  window.addEventListener('appinstalled', function(){
+    $('installMsg').textContent = 'اتثبت ✓ هتلاقيه على الشاشة الرئيسية.';
+  });
+
+  /* ---- Auth (مجهول — بس عشان نربط الرمز بجهاز) ---- */
+  var IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger/i.test(navigator.userAgent||'');
+  function inAppNote(){ $('notifMsg').textContent='إشعارات الويب مش شغالة جوه متصفح فيسبوك. افتح الصفحة في Chrome أو Safari (من القايمة ⋮ اختار «فتح في المتصفح») وفعّل الإشعارات من هناك.'; $('notifMsg').className='msg err'; }
+  if (IN_APP) inAppNote();
+  var __anonTried=false; auth.onAuthStateChanged(function(u){ if(u||__anonTried) return; __anonTried=true; auth.signInAnonymously().catch(function(){ if (IN_APP) return; $('notifMsg').textContent = 'تعذر تجهيز الاتصال.'; $('notifMsg').className='msg err'; }); });
+
+  /* ---- إشعارات ---- */
+  function setState(on){
+    $('subBtn').classList.toggle('hidden', on);
+    $('unsubBtn').classList.toggle('hidden', !on);
+  }
+  $('subBtn').onclick = function(){
+    if (IN_APP){ inAppNote(); return; }
+    if (!messaging){ $('notifMsg').textContent='المتصفح ده مش بيدعم إشعارات الويب.'; $('notifMsg').className='msg err'; return; }
+    if (VAPID_KEY === 'VAPID_KEY_HERE'){ $('notifMsg').textContent='الخدمة لسه بتتجهّز — جرّب كمان شوية.'; return; }
+    $('subBtn').disabled = true;
+    Notification.requestPermission().then(function(p){
+      if (p !== 'granted'){ $('notifMsg').textContent='الإذن اترفض — فعّله من إعدادات المتصفح لو حبيت.'; $('subBtn').disabled=false; return; }
+      return messaging.getToken({ vapidKey: VAPID_KEY })
+        .then(function(token){
+          if (!token) throw new Error('no-token');
+          var uid = auth.currentUser ? auth.currentUser.uid : '';
+          return db.collection('pushTokens').doc(token).set({
+            uid: uid, token: token, ua: (navigator.userAgent||'').slice(0,300),
+            ts: firebase.firestore.FieldValue.serverTimestamp()
+          }).then(function(){
+            $('notifMsg').textContent='اتفعّلت ✓ يوصلك الجديد من الشبكة هنا.';
+            $('notifMsg').className='msg ok';
+            setState(true);
+            try{ localStorage.setItem('awl_push', token); }catch(e){}
+          });
+        });
+    }).catch(function(e){
+      $('notifMsg').textContent='حصل خطأ: ' + (e && e.code ? e.code : 'جرّب تاني');
+      $('notifMsg').className='msg err';
+    }).finally(function(){ $('subBtn').disabled=false; });
+  };
+  $('unsubBtn').onclick = function(){
+    var token = null;
+    try{ token = localStorage.getItem('awl_push'); }catch(e){}
+    var done = function(){
+      $('notifMsg').textContent='اتوقفت الإشعارات على الجهاز ده.';
+      $('notifMsg').className='msg';
+      setState(false);
+      try{ localStorage.removeItem('awl_push'); }catch(e){}
+    };
+    if (!token) return done();
+    db.collection('pushTokens').doc(token).delete()
+      .then(function(){ return messaging ? messaging.deleteToken() : null; })
+      .then(done).catch(done);
+  };
+  try { if (localStorage.getItem('awl_push')) setState(true); } catch(e){}
+})();
+</script>
+<script>
+/* تحديث من داخل التطبيق — ديسمبر ٢٠٢٦ */
+(function(){try{
+ if(!('serviceWorker' in navigator))return;
+ function bar(){
+  if(document.getElementById('ol-update'))return;
+  var b=document.createElement('div');b.id='ol-update';
+  b.style.cssText='position:fixed;inset-inline:10px;bottom:14px;z-index:10050;display:flex;align-items:center;gap:10px;background:#10201a;border:1px solid #3a9b7e;border-radius:16px;padding:10px 12px;box-shadow:0 16px 40px rgba(0,0,0,.55);font-family:Segoe UI,Tahoma,Arial,sans-serif;color:#e2ede8';
+  b.innerHTML='<span style="flex:1;font-size:14px">فيه تحديث جديد لشبكة أولامي</span><button id="ol-update-go" type="button" style="border:0;border-radius:99px;padding:9px 16px;font-weight:700;background:linear-gradient(145deg,#8fd4bc,#3a9b7e);color:#06130e;cursor:pointer">تحديث الآن</button><button id="ol-update-x" type="button" aria-label="لاحقًا" style="border:0;background:none;color:#9bb1a8;font-size:18px;cursor:pointer">×</button>';
+  document.body.appendChild(b);
+  document.getElementById('ol-update-go').onclick=function(){location.reload()};
+  document.getElementById('ol-update-x').onclick=function(){b.remove()};
+ }
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(function(reg){
+  function check(){try{reg.update()}catch(e){}}
+  setInterval(check,300000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+  reg.addEventListener('updatefound',function(){
+   var nw=reg.installing;if(!nw)return;
+   nw.addEventListener('statechange',function(){
+    if(nw.state==='installed'&&navigator.serviceWorker.controller)bar();
+   });
+  });
+ }).catch(function(){});
+}catch(e){}})();
+</script>
+<script src="https://honda27.github.io/awlami-network/awlami-ask.js"></script>
+<script src="https://awlami.pages.dev/awlami-id/id.js" defer></script>
+</body>
+</html>
