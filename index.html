@@ -116,7 +116,7 @@
   var IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger/i.test(navigator.userAgent||'');
   function inAppNote(){ $('notifMsg').textContent='إشعارات الويب مش شغالة جوه متصفح فيسبوك. افتح الصفحة في Chrome أو Safari (من القايمة ⋮ اختار «فتح في المتصفح») وفعّل الإشعارات من هناك.'; $('notifMsg').className='msg err'; }
   if (IN_APP) inAppNote();
-  auth.signInAnonymously().catch(function(){ if (IN_APP) return; $('notifMsg').textContent = 'تعذر تجهيز الاتصال.'; $('notifMsg').className='msg err'; });
+  var __anonTried=false; auth.onAuthStateChanged(function(u){ if(u||__anonTried) return; __anonTried=true; auth.signInAnonymously().catch(function(){ if (IN_APP) return; $('notifMsg').textContent = 'تعذر تجهيز الاتصال.'; $('notifMsg').className='msg err'; }); });
 
   /* ---- إشعارات ---- */
   function setState(on){
@@ -193,5 +193,6 @@
 }catch(e){}})();
 </script>
 <script src="https://honda27.github.io/awlami-network/awlami-ask.js"></script>
+<script src="https://awlami.pages.dev/awlami-id/id.js" defer></script>
 </body>
 </html>
